@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learnify — Belajar Jadi Lebih Mudah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home');return false;"><span class="brand-mark">L</span> learnify<span class="brand-dot">.</span></a>
+    <nav class="main-nav">
+      <a href="#" onclick="showPage('home');return false;">Beranda</a>
+      <a href="#" onclick="showPage('courses');return false;">Kelas</a>
+      <a href="#" onclick="showPage('materials');return false;">Materi</a>
+      <a href="#" onclick="showPage('quiz');return false;">Latihan Soal</a>
+    </nav>
+    <div class="nav-actions" id="navActions">
+      <button class="btn btn-ghost" onclick="openAuth('login')">Masuk</button>
+      <button class="btn btn-primary" onclick="openAuth('signup')">Daftar Gratis</button>
+    </div>
+    <button class="menu-toggle" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> TEMAN BELAJAR SMP INDONESIA</div>
+          <h1>Belajar lebih seru,<br><span>raih prestasi</span> lebih tinggi.</h1>
+          <p>Temukan materi, latihan soal, dan pengalaman belajar yang membantumu memahami pelajaran dengan lebih percaya diri.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="openAuth('signup')">Mulai Belajar <span>→</span></button>
+            <button class="btn btn-light btn-lg" onclick="showPage('courses')">Jelajahi Kelas</button>
+          </div>
+          <div class="hero-proof"><div class="avatar-stack"><i>A</i><i>N</i><i>R</i><i>+</i></div><span>Belajar kapan saja dan di mana saja</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="study-card">
+            <div class="study-card-top"><span class="mini-icon">✦</span><span>LEARNIFY CLASS</span><span class="live-pill">● ONLINE</span></div>
+            <div class="study-illustration"><div class="book book-back"></div><div class="book book-front"><b>ABC</b><span>Belajar<br>Hari Ini</span></div><div class="pencil"></div><div class="sparkle s1">✦</div><div class="sparkle s2">✧</div></div>
+            <div class="study-card-bottom"><div><b>Semangat belajar!</b><small>Langkah kecil, hasil besar.</small></div><div class="progress-ring">✓</div></div>
+          </div>
+          <div class="floating-note note-top">📚 <b>Materi lengkap</b></div><div class="floating-note note-bottom">⭐ <b>Belajar makin mudah</b></div>
+        </div>
+      </div>
+      <section class="wrap stats-strip"><div><b>3</b><span>Jenjang kelas SMP</span></div><div><b>11</b><span>Mata pelajaran</span></div><div><b>24/7</b><span>Akses belajar online</span></div><div><b>100%</b><span>Semangat berkembang</span></div></section>
+      <section class="wrap section-block"><div class="section-heading"><div><div class="eyebrow">PILIH JENJANGMU</div><h2>Mulai dari kelasmu</h2><p>Materi disusun berdasarkan jenjang kelas SMP.</p></div><a href="#" onclick="showPage('courses');return false;">Lihat semua →</a></div><div class="grade-grid">
+        <button class="grade-card grade-7" onclick="selectGrade(7)"><span class="grade-emoji">🌱</span><small>KELAS 7</small><b>Mulai Petualangan</b><span>Bangun fondasi belajarmu</span><i>→</i></button>
+        <button class="grade-card grade-8" onclick="selectGrade(8)"><span class="grade-emoji">🚀</span><small>KELAS 8</small><b>Naik Level</b><span>Perdalam pemahamanmu</span><i>→</i></button>
+        <button class="grade-card grade-9" onclick="selectGrade(9)"><span class="grade-emoji">🏆</span><small>KELAS 9</small><b>Siap Berprestasi</b><span>Persiapkan langkah berikutnya</span><i>→</i></button>
+      </div></section>
+      <section class="subject-band"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">BELAJAR APA HARI INI?</div><h2>11 mata pelajaran pilihan</h2><p>Pilih pelajaran dan mulai pahami materi langkah demi langkah.</p></div></div><div id="homeSubjects" class="subject-grid"></div></div></section>
+    </section>
+
+    <section id="coursesPage" class="page wrap content-page">
+      <div class="page-heading"><div class="eyebrow">RUANG BELAJAR</div><h1>Jelajahi kelasmu</h1><p>Pilih jenjang dan mata pelajaran yang ingin kamu pelajari.</p></div>
+      <div class="filter-row"><label for="gradeFilter">Pilih kelas</label><select id="gradeFilter" onchange="loadCourses()"><option value="7">Kelas 7 SMP</option><option value="8">Kelas 8 SMP</option><option value="9">Kelas 9 SMP</option></select></div>
+      <div id="courseGrid" class="course-grid"></div>
+    </section>
+
+    <section id="materialsPage" class="page wrap content-page">
+      <div class="page-heading"><div class="eyebrow">PERPUSTAKAAN MATERI</div><h1>Materi pembelajaran</h1><p>Baca rangkuman dan pahami konsep setiap bab.</p></div>
+      <div class="filter-row"><select id="materialGrade" onchange="loadMaterials()"><option value="7">Kelas 7 SMP</option><option value="8">Kelas 8 SMP</option><option value="9">Kelas 9 SMP</option></select><select id="materialSubject" onchange="loadMaterials()"><option value="">Semua mata pelajaran</option></select></div>
+      <div id="materialList" class="material-list"></div>
+    </section>
+
+    <section id="quizPage" class="page wrap content-page">
+      <div class="page-heading"><div class="eyebrow">UJI PEMAHAMAN</div><h1>Latihan soal</h1><p>Kerjakan kuis dan lihat perkembangan hasil belajarmu.</p></div>
+      <div class="quiz-select panel"><div class="field"><label>Kelas</label><select id="quizGrade"><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option></select></div><div class="field"><label>Mata pelajaran</label><select id="quizSubject"></select></div><button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis →</button></div>
+      <div id="quizArea"></div>
+    </section>
+
+    <section id="dashboardPage" class="page wrap content-page">
+      <div class="page-heading"><div class="eyebrow">DASHBOARD</div><h1 id="dashboardTitle">Dashboard</h1><p id="dashboardSubtitle">Ringkasan aktivitas belajarmu.</p></div>
+      <div id="dashboardContent"></div>
+    </section>
+
+    <section id="aboutPage" class="page wrap content-page"><div class="page-heading"><div class="eyebrow">TENTANG LEARNIFY</div><h1>Belajar adalah perjalanan.</h1><p>Learnify membantu siswa SMP belajar melalui materi dan latihan soal dalam satu tempat.</p></div></section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">L</span> learnify<span class="brand-dot">.</span></a><span>© 2026 Learnify. Teman belajar untuk masa depan.</span><div><a href="#" onclick="showPage('about');return false;">Tentang</a><a href="#" onclick="showPage('dashboard');return false;">Dashboard</a></div></div></footer>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAuth()">×</button>
+      <div class="modal-brand"><span class="brand-mark">L</span></div>
+      <div class="eyebrow">SELAMAT DATANG DI LEARNIFY</div><h2 id="authTitle">Masuk ke akunmu</h2><p id="authDescription">Lanjutkan perjalanan belajarmu.</p>
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <div id="signupFields" class="hidden">
+          <div class="field"><label>Nama lengkap</label><input id="authName" type="text" placeholder="Nama lengkap" autocomplete="name"></div>
+          <div class="field"><label>Kelas</label><select id="authGrade"><option value="7">Kelas 7 SMP</option><option value="8">Kelas 8 SMP</option><option value="9">Kelas 9 SMP</option></select></div>
+        </div>
+        <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="nama@email.com" required autocomplete="email"></div>
+        <div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="current-password"></div>
+        <button class="btn btn-primary btn-full" id="authSubmit">Masuk</button>
+      </form>
+      <div class="auth-switch"><span id="authSwitchText">Belum punya akun?</span> <button onclick="toggleAuthMode()" id="authSwitchButton">Daftar sekarang</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="contentModal"><div class="modal modal-wide"><button class="modal-close" onclick="closeContent()">×</button><div id="contentModalBody"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

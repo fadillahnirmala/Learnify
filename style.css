@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+/* LEARNIFY - CSS sederhana dengan nuansa putih dan ungu */
+>>>>>>> 83eddee2e3b18f622fb70d08e98b785d3809ac07
 :root{
   --purple:#6545ed;
   --purple-dark:#5033d2;
@@ -102,3 +106,112 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:1100px){.topbar{height:86px}.main-nav{gap:18px}.main-nav a{font-size:15px}.brand{font-size:28px}.hero{min-height:590px;gap:20px}.hero h1{font-size:clamp(44px,5.5vw,64px);letter-spacing:-3px}.hero-copy>p{font-size:17px}.hero-art{min-height:440px}.study-card{min-height:390px}.study-illustration{height:220px}.note-top{right:-8px}.subject-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}.topbar{height:76px;padding:0 18px}.brand{font-size:25px}.brand-mark{width:40px;height:40px;font-size:25px}.menu-toggle{display:block;order:3}.main-nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px;flex-direction:column;align-items:stretch;gap:4px}.main-nav.open{display:flex}.main-nav a{padding:11px 14px}.nav-actions{margin-left:auto;gap:4px}.nav-actions .btn{padding:10px 13px;font-size:13px;border-radius:11px}.hero{grid-template-columns:1fr;gap:15px;padding-top:48px;padding-bottom:35px}.hero-copy{max-width:none}.hero h1{font-size:clamp(43px,10vw,62px);letter-spacing:-2.8px}.hero-copy>p{font-size:16px}.hero-actions{margin-top:25px}.btn-lg{padding:14px 19px;font-size:15px}.hero-proof{margin-top:28px}.hero-art{min-height:420px}.study-card{width:min(350px,78%);min-height:370px;padding:22px}.study-illustration{height:205px}.book{width:120px;height:160px}.book-front b{font-size:30px}.pencil{height:120px;right:35px}.art-orbit{width:360px;height:360px}.orbit-two{width:290px;height:290px}.floating-note{font-size:11px;padding:12px 14px}.note-top{top:45px}.note-bottom{bottom:45px;left:0}.stats-strip{grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:55px}.stats-strip div:nth-child(2){border:0}.stats-strip b{font-size:25px}.section-heading h2,.page-heading h1{font-size:27px}.grade-grid,.course-grid{grid-template-columns:1fr}.grade-card{min-height:150px}.subject-band{padding:48px 0}.subject-grid{grid-template-columns:repeat(2,1fr)}.content-page{padding:35px 0 60px}.page-heading{padding:24px}.material-list{grid-template-columns:1fr}.quiz-select{align-items:stretch;flex-direction:column}.dashboard-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.footer-inner>div{flex-wrap:wrap}}
 @media(max-width:420px){.nav-actions .btn-ghost{display:none}.hero h1{font-size:42px}.hero-art{min-height:360px}.study-card{min-height:330px}.study-illustration{height:175px}.study-card-bottom b{font-size:14px}.progress-ring{width:40px;height:40px}.note-top{right:-5px}.note-bottom{left:-5px}.hero-actions{gap:10px}.btn-lg{padding:13px 15px;font-size:14px}}
+<<<<<<< HEAD
+=======
+/* LEARNIFY - CSS sederhana dengan nuansa putih dan ungu */
+:root{
+  --purple:#6545ed;
+  --purple-dark:#5033d2;
+  --purple-soft:#f1edff;
+  --ink:#17233d;
+  --muted:#71809a;
+  --line:#e8eaf2;
+  --white:#fff;
+  --green:#35c49a;
+  --shadow:0 18px 45px rgba(46,35,112,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans','Plus Jakarta Sans',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(100% - 72px,1440px);margin-inline:auto}
+
+/* NAVBAR */
+.topbar{height:104px;padding:0 2.2%;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#fff;border-bottom:1px solid #f0f1f5;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:34px;font-weight:800;letter-spacing:-1.7px;white-space:nowrap}
+.brand-mark{width:48px;height:48px;display:grid;place-items:center;background:var(--purple);color:#fff;border-radius:15px;font-size:30px;letter-spacing:0}
+.brand-dot{color:var(--purple)}
+.main-nav{display:flex;align-items:center;gap:38px}
+.main-nav a{color:#53627c;text-decoration:none;font-size:18px;font-weight:600;transition:.2s}
+.main-nav a:hover{color:var(--purple)}
+.nav-actions{display:flex;align-items:center;gap:22px}
+.menu-toggle{display:none;background:none;border:0;font-size:27px;color:var(--ink)}
+
+/* BUTTON */
+.btn{border:1px solid transparent;border-radius:17px;padding:14px 25px;font-weight:700;font-size:16px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 12px 24px rgba(101,69,237,.16)}
+.btn-primary:hover{background:var(--purple-dark)}
+.btn-ghost{background:transparent;color:var(--ink);padding-inline:16px}
+.btn-light{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-light:hover{border-color:var(--purple);color:var(--purple)}
+.btn-lg{padding:18px 29px;font-size:18px;border-radius:17px}
+.btn-full{width:100%;margin-top:10px}
+
+/* HALAMAN */
+.page{display:none}.page.active{display:block}.hidden{display:none!important}
+
+/* BERANDA / HERO */
+.hero{min-height:680px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding-top:48px;padding-bottom:42px}
+.hero-copy{max-width:690px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--purple);font-size:13px;font-weight:800;letter-spacing:2.2px;margin-bottom:22px}
+.eyebrow-dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+.hero h1{font-family:'Plus Jakarta Sans','DM Sans',sans-serif;font-size:clamp(48px,5vw,82px);line-height:1.12;letter-spacing:-4.5px;font-weight:800;margin-bottom:28px;color:var(--ink)}
+.hero h1 span{color:var(--purple)}
+.hero-copy>p{max-width:650px;color:var(--muted);font-size:21px;line-height:1.85}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:38px}
+.hero-proof{display:flex;align-items:center;gap:17px;margin-top:42px;color:var(--muted);font-size:15px}
+.avatar-stack{display:flex;align-items:center}
+.avatar-stack i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d8f5eb;color:#318a76;border:2px solid #fff;margin-right:-5px;font-style:normal;font-size:12px;font-weight:800}
+.avatar-stack i:nth-child(2){background:#ffe4d7;color:#bf7455}.avatar-stack i:nth-child(3){background:#e8e1ff;color:#7359d8}.avatar-stack i:nth-child(4){background:#f0f1f6;color:#667085}
+
+/* ILUSTRASI KARTU BELAJAR */
+.hero-art{min-height:520px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at center,rgba(117,91,255,.11),rgba(255,255,255,0) 68%)}
+.art-orbit{position:absolute;width:490px;height:490px;border:1px dashed #d9d0ff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.orbit-two{width:390px;height:390px;border-color:#eee9ff}
+.study-card{width:min(400px,82%);min-height:440px;background:#fff;padding:28px;border-radius:34px;box-shadow:0 28px 75px rgba(57,43,130,.13);position:relative;z-index:2;transform:rotate(-3deg);display:flex;flex-direction:column;justify-content:space-between}
+.study-card-top,.study-card-bottom{display:flex;align-items:center;justify-content:space-between}
+.study-card-top{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#7c849b;gap:9px}
+.mini-icon{font-size:24px;color:#ffb84d}.live-pill{background:#e5faf3;color:#20ae86;padding:8px 12px;border-radius:20px;font-size:10px;letter-spacing:1px}
+.study-illustration{height:260px;background:#f1edff;border-radius:25px;margin:22px 0;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.book{width:145px;height:190px;position:absolute;border-radius:18px}
+.book-back{background:#9c85f5;transform:rotate(13deg) translate(22px,4px);box-shadow:8px 10px 0 #d5ccff}
+.book-front{background:#fff;border:7px solid #d8ceff;transform:rotate(-9deg) translateX(-16px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--purple);box-shadow:0 8px 0 rgba(101,69,237,.08)}
+.book-front b{font-size:36px}.book-front span{font-size:16px;font-weight:800;text-align:center;line-height:1.35;margin-top:9px}
+.pencil{position:absolute;width:17px;height:145px;border-radius:12px;background:#ffc36c;border:4px solid #fff;right:55px;bottom:38px;transform:rotate(35deg);box-shadow:0 3px 7px #d8c9ff}
+.sparkle{position:absolute;color:#ffb84d;font-size:29px}.s1{top:35px;left:42px}.s2{right:42px;top:54px}
+.study-card-bottom b,.study-card-bottom small{display:block}.study-card-bottom b{font-size:17px}.study-card-bottom small{color:var(--muted);font-size:12px;margin-top:3px}
+.progress-ring{width:50px;height:50px;background:#e2f8ef;color:#20ae86;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700}
+.floating-note{position:absolute;z-index:3;background:#fff;padding:17px 22px;border-radius:17px;box-shadow:var(--shadow);font-size:14px;color:var(--ink)}
+.note-top{top:105px;right:0}.note-bottom{bottom:95px;left:-8px}
+
+/* BAGIAN BERANDA LAINNYA */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:82px;box-shadow:0 10px 35px rgba(30,40,80,.04)}
+.stats-strip div{text-align:center;border-right:1px solid var(--line)}.stats-strip div:last-child{border:0}.stats-strip b,.stats-strip span{display:block}.stats-strip b{color:var(--purple);font-size:30px}.stats-strip span{color:var(--muted);font-size:13px}
+.section-block{padding-bottom:78px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:18px}.section-heading h2,.page-heading h1{font-size:34px;letter-spacing:-1px}.section-heading p{color:var(--muted);font-size:15px;margin-top:5px}.section-heading>a{color:var(--purple);text-decoration:none;font-weight:800}
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grade-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:25px;text-align:left;color:var(--ink);min-height:190px;transition:.2s}.grade-card:hover,.course-card:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:var(--shadow)}
+.grade-7{background:linear-gradient(135deg,#f0fbf6,#fff 70%)}.grade-8{background:linear-gradient(135deg,#f2efff,#fff 70%)}.grade-9{background:linear-gradient(135deg,#fff6e9,#fff 70%)}
+.grade-emoji{font-size:30px;margin-bottom:12px;display:block}.grade-card small{color:var(--muted);font-weight:800;letter-spacing:1px}.grade-card b,.grade-card span{display:block}.grade-card b{font-size:20px;margin:6px 0}.grade-card span{color:var(--muted);font-size:13px}.grade-card i{float:right;color:var(--purple);font-style:normal;font-size:20px}
+.subject-band{background:#f8f7ff;padding:70px 0;margin-bottom:40px}.subject-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.subject-chip{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 10px;text-align:center;transition:.2s}.subject-chip:hover{border-color:var(--purple);transform:translateY(-2px)}.subject-icon{font-size:27px;display:block}.subject-chip b{display:block;font-size:13px;margin-top:8px}
+
+/* HALAMAN KELAS, MATERI, KUIS, DASHBOARD */
+.content-page{padding:55px 0 85px;min-height:65vh}.page-heading{background:#faf9ff;border:1px solid var(--line);border-radius:22px;padding:34px;margin-bottom:28px}.page-heading h1{color:var(--ink)}.page-heading>p{color:var(--muted);font-size:15px;margin-top:8px}
+.filter-row{display:flex;align-items:center;gap:12px;margin:25px 0;flex-wrap:wrap}.filter-row label{font-size:14px;font-weight:700}.filter-row select,.field input,.field select,.field textarea{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}.filter-row select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(101,69,237,.1)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.course-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;text-align:left;cursor:pointer;color:var(--ink);transition:.2s}.course-icon{font-size:28px;margin-bottom:12px;display:block}.course-card b,.course-card small{display:block}.course-card small{color:var(--muted);margin-top:5px}
+.material-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.material-card{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.material-icon{font-size:28px}.material-card h3{font-size:16px;margin-bottom:7px}.material-card p{color:var(--muted);font-size:13px}.text-link{background:none;border:0;color:var(--purple);font-weight:800;margin-top:10px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.panel h3{margin-top:0}.quiz-select{display:flex;align-items:end;gap:16px;max-width:900px}.field{display:flex;flex-direction:column;gap:7px;flex:1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%}
+.quiz-card{max-width:780px;margin-top:25px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px}.quiz-progress{height:9px;background:#eeeaff;border-radius:10px;margin:15px 0 25px;overflow:hidden}.quiz-progress span{display:block;height:100%;background:var(--purple)}.quiz-question{font-size:20px;margin-bottom:20px}.answer-option{display:block;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:#fff}.answer-option:hover{border-color:var(--purple)}.answer-option.selected{background:#f1edff;border-color:var(--purple)}.answer-option.correct{background:#e5f7ef;border-color:#36a779}.answer-option.wrong{background:#fff0f0;border-color:#dc6464}.result-score{color:var(--purple);font-size:55px;font-weight:800}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:24px}.metric{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px}.metric span{color:var(--muted);font-size:13px}.metric b{display:block;color:var(--purple);font-size:32px;margin-top:8px}.table-wrap{overflow-x:auto}.result-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}.result-table th,.result-table td{padding:14px;text-align:left;border-bottom:1px solid var(--line)}.result-table th{background:#f4f1ff;color:var(--purple-dark)}.empty-state{background:#fff;border:1px solid var(--line);border-radius:15px;padding:32px;text-align:center;color:var(--muted)}.teacher-tools{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+
+/* FOOTER */
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:27px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}.footer-inner>div{display:flex;gap:20px}.footer-inner a{color:var(--purple);text-decoration:none}.footer-inner .brand{font-size:22px}.footer-inner .brand-mark{width:34px;height:34px;font-size:20px;border-radius:10px}
+
+/* MODAL DAN NOTIFIKASI */
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,25,45,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-backdrop.show{display:flex}.modal{width:min(460px,100%);background:#fff;border-radius:22px;padding:32px;position:relative;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}.modal-wide{width:min(780px,100%)}.modal-close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:27px;color:var(--muted)}.modal-brand{margin-bottom:20px}.modal h2{font-size:25px;margin-bottom:8px}.modal>p{color:var(--muted);font-size:14px;margin-bottom:20px}.modal .field{margin:14px 0}.auth-switch{text-align:center;font-size:13px;margin-top:18px}.auth-switch button{border:0;background:none;color:var(--purple);font-weight:800}.toast{position:fixed;top:90px;right:20px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.content-body{font-size:15px;line-height:1.9;color:#454258;white-space:pre-wrap;padding:17px;background:#fff;border-radius:12px;border:1px solid var(--line)}.content-body h2{margin-top:20px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.topbar{height:86px}.main-nav{gap:18px}.main-nav a{font-size:15px}.brand{font-size:28px}.hero{min-height:590px;gap:20px}.hero h1{font-size:clamp(44px,5.5vw,64px);letter-spacing:-3px}.hero-copy>p{font-size:17px}.hero-art{min-height:440px}.study-card{min-height:390px}.study-illustration{height:220px}.note-top{right:-8px}.subject-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.wrap{width:min(100% - 36px,600px)}.topbar{height:76px;padding:0 18px}.brand{font-size:25px}.brand-mark{width:40px;height:40px;font-size:25px}.menu-toggle{display:block;order:3}.main-nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px;flex-direction:column;align-items:stretch;gap:4px}.main-nav.open{display:flex}.main-nav a{padding:11px 14px}.nav-actions{margin-left:auto;gap:4px}.nav-actions .btn{padding:10px 13px;font-size:13px;border-radius:11px}.hero{grid-template-columns:1fr;gap:15px;padding-top:48px;padding-bottom:35px}.hero-copy{max-width:none}.hero h1{font-size:clamp(43px,10vw,62px);letter-spacing:-2.8px}.hero-copy>p{font-size:16px}.hero-actions{margin-top:25px}.btn-lg{padding:14px 19px;font-size:15px}.hero-proof{margin-top:28px}.hero-art{min-height:420px}.study-card{width:min(350px,78%);min-height:370px;padding:22px}.study-illustration{height:205px}.book{width:120px;height:160px}.book-front b{font-size:30px}.pencil{height:120px;right:35px}.art-orbit{width:360px;height:360px}.orbit-two{width:290px;height:290px}.floating-note{font-size:11px;padding:12px 14px}.note-top{top:45px}.note-bottom{bottom:45px;left:0}.stats-strip{grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:55px}.stats-strip div:nth-child(2){border:0}.stats-strip b{font-size:25px}.section-heading h2,.page-heading h1{font-size:27px}.grade-grid,.course-grid{grid-template-columns:1fr}.grade-card{min-height:150px}.subject-band{padding:48px 0}.subject-grid{grid-template-columns:repeat(2,1fr)}.content-page{padding:35px 0 60px}.page-heading{padding:24px}.material-list{grid-template-columns:1fr}.quiz-select{align-items:stretch;flex-direction:column}.dashboard-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.footer-inner>div{flex-wrap:wrap}}
+@media(max-width:420px){.nav-actions .btn-ghost{display:none}.hero h1{font-size:42px}.hero-art{min-height:360px}.study-card{min-height:330px}.study-illustration{height:175px}.study-card-bottom b{font-size:14px}.progress-ring{width:40px;height:40px}.note-top{right:-5px}.note-bottom{left:-5px}.hero-actions{gap:10px}.btn-lg{padding:13px 15px;font-size:14px}}
+v
+>>>>>>> 83eddee2e3b18f622fb70d08e98b785d3809ac07
